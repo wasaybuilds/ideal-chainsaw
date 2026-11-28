@@ -42,21 +42,21 @@ def stock_flags(reading: StockReading | None, now: datetime, max_age: timedelta)
     if reading is None or reading.status == "unavailable":
         why = reading.error if reading and reading.error else "no response"
         return LineStock(status=StockStatus.UNAVAILABLE), [
-            Flag(code=FlagCode.STOCK_UNAVAILABLE, message=f"Stock API could not be reached ({why}); confirm stock manually.")]
+            Flag(code=FlagCode.STOCK_UNAVAILABLE, message=f"stock unavailable after retries ({why})")]
     if reading.status == "not_found":
         return LineStock(status=StockStatus.NOT_FOUND), [
-            Flag(code=FlagCode.NOT_IN_STOCK_API, message="Part not found in the stock API: backorder, substitute or remove.")]
+            Flag(code=FlagCode.NOT_IN_STOCK_API, message="part not found in stock API (backorder, substitute or remove)")]
 
     stock = LineStock(status=StockStatus.OK, warehouses=reading.warehouses,
                       total_available=reading.total, as_of=reading.as_of)
     flags: list[Flag] = []
     if reading.total <= 0:
         flags.append(Flag(code=FlagCode.OUT_OF_STOCK,
-                          message="Out of stock in all warehouses: backorder, substitute or remove."))
+                          message="out of stock in all warehouses (backorder, substitute or remove)"))
     if reading.as_of and now - reading.as_of > max_age:
         hours = (now - reading.as_of).total_seconds() / 3600
         flags.append(Flag(code=FlagCode.STALE_STOCK,
-                          message=f"Stock reading is {hours:.0f}h old (as of {reading.as_of.isoformat()}); confirm stock."))
+                          message=f"stale stock reading, {hours:.0f}h old (as of {reading.as_of.isoformat()})"))
     return stock, flags
 
 
@@ -71,12 +71,12 @@ def price_draft(draft: Draft, repo: ReportingRepo, stock: dict[str, StockReading
     if now - exported_at > reporting_max_age:
         hours = (now - exported_at).total_seconds() / 3600
         quote_flags.append(Flag(code=FlagCode.STALE_REPORTING_DATA,
-                                message=f"Reporting export is {hours:.1f}h old (exported {exported_at.isoformat()}); confirm prices."))
+                                message=f"stale pricing data, reporting export {hours:.1f}h old (exported {exported_at.isoformat()})"))
 
     customer = repo.get_customer(draft.customer_id)
     if customer is None:
         quote_flags.append(Flag(code=FlagCode.UNKNOWN_CUSTOMER,
-                                message=f"Customer {draft.customer_id} is not in the reporting data; list prices used."))
+                                message=f"customer {draft.customer_id} not in reporting data, list prices used"))
 
     lines: list[PricedLine] = []
     list_total = Decimal(0)
@@ -87,14 +87,13 @@ def price_draft(draft: Draft, repo: ReportingRepo, stock: dict[str, StockReading
         line_stock, flags = stock_flags(stock.get(dl.part_number), now, stock_max_age)
         if dl.extraction_confidence < min_confidence:
             flags.insert(0, Flag(code=FlagCode.LOW_CONFIDENCE,
-                                 message=f"Extraction confidence {dl.extraction_confidence} is below "
-                                         f"{min_confidence}; check part, quantity and unit against the RFQ."))
+                                 message=f"extraction confidence {dl.extraction_confidence:.2f}"))
         product = repo.get_product(dl.part_number)
 
         if product is None:
             fully_priced = False
             flags.insert(0, Flag(code=FlagCode.PART_NOT_IN_CATALOG,
-                                 message="Part is not in the product catalog; line cannot be priced."))
+                                 message="part not in product catalog, line cannot be priced"))
             lines.append(PricedLine(**dl.model_dump(), list_price=None, unit_price=None,
                                     price_source=PriceSource.NONE, line_list_total=None,
                                     line_net_total=None, stock=line_stock, flags=flags))
@@ -104,11 +103,11 @@ def price_draft(draft: Draft, repo: ReportingRepo, stock: dict[str, StockReading
         unit_price, source, used, expired = choose_price(product.list_price, contracts, today)
         if expired is not None:
             flags.insert(0, Flag(code=FlagCode.EXPIRED_CONTRACT,
-                                 message=f"Contract price {expired.contract_price} expired {expired.valid_to}; list price used."))
+                                 message=f"contract price {expired.contract_price} expired {expired.valid_to}, list price used"))
         if product.status != "active":
             replacement = f", replaced by {product.replaced_by}" if product.replaced_by else ""
             flags.append(Flag(code=FlagCode.PART_DISCONTINUED,
-                              message=f"Part status is {product.status}{replacement}."))
+                              message=f"part {product.status}{replacement}"))
 
         line_list = money(product.list_price * dl.quantity)
         line_net = money(unit_price * dl.quantity * (1 - discount))

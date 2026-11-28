@@ -50,17 +50,15 @@ def main() -> int:
     tmp.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     tmp.replace(args.out)
 
-    print(f"wrote {len(doc['results'])} results to {args.out}")
-    for r in doc["results"]:
-        if r["is_duplicate"]:
+    print(f"wrote {len(doc)} results to {args.out}")
+    for r in doc:
+        if r["status"] == "duplicate":
             print(f"  {r['draft_id']}  duplicate of {r['duplicate_of']}")
             continue
-        who = r["tier_approver_assigned"] or "-"
-        if r["backup_used"]:
-            who += f" (for {r['tier_approver_required']})"
-        flags = sorted({f["code"] for f in r["flags"]})
-        print(f"  {r['draft_id']}  {r['effective_discount_pct']:>6.2f}%  ${r['net_total']:>10,.2f}  "
-              f"{r['approval_tier']:<17} {who:<14} {', '.join(flags) or ''}")
+        flags = "; ".join(f"L{f['line']}: {f['reason']}" if f["line"] else f["reason"]
+                          for f in r["specialist_review_flags"])
+        print(f"  {r['draft_id']}  {r['status']:<17} {r['effective_discount_pct']:>6.2f}%  "
+              f"${r['net_total']:>10,.2f}  {r['approver_id'] or '-':<4} {flags}")
     return 0
 
 

@@ -69,7 +69,7 @@ def _step(kind: StepKind, role: str, required: Approver | None, approvers: dict[
         assigned, chain = resolve_available(required, approvers, today, rules.backups.follow_backup_chain)
         if assigned is None:
             flags.append(Flag(code=FlagCode.NO_AVAILABLE_APPROVER,
-                              message=f"No available {role} for {kind.value}: {'; '.join(chain)}"))
+                              message=f"no available {role} for {kind.value}: {'; '.join(chain)}"))
     return ApprovalStep(kind=kind, role=role, required_approver=_ref(required),
                         assigned_approver=_ref(assigned), backup_chain=chain, reason=reason)
 
@@ -88,7 +88,7 @@ def route(priced: PricedDraft, prepared_by: str, rules: Rules,
     specialist = approvers.get(prepared_by)
     if specialist is None or specialist.role != specialist_role:
         flags.append(Flag(code=FlagCode.NO_AVAILABLE_APPROVER,
-                          message=f"prepared_by {prepared_by} is not a {specialist_role}; assign a specialist manually."))
+                          message=f"prepared_by {prepared_by} is not a {specialist_role}, assign a specialist manually"))
         specialist = None
 
     steps: list[ApprovalStep] = []

@@ -97,12 +97,9 @@ class QuoteService:
             seen.append(SeenDraft(d.draft_id, d.rfq_id, d.created_at, line_signature(d), dup_of[d.draft_id]))
         return self._build_quotes(ordered, dup_of, rules)
 
-    def routing_results(self, drafts: list[Draft]) -> dict:
-        """Dry-run all drafts and build the routing_results.json document, in input order."""
-        quotes = self.process_batch_dry_run(drafts)
-        return build_results(drafts, quotes, processed_as_of=self.settings.now(),
-                             reporting_exported_at=self.repo.exported_at(),
-                             rules_file=str(self.settings.rules_file.name))
+    def routing_results(self, drafts: list[Draft]) -> list[dict]:
+        """Dry-run all drafts and build the routing_results.json list, in input order."""
+        return build_results(drafts, self.process_batch_dry_run(drafts))
 
     def receive(self, draft: Draft, user_id: str) -> tuple[Quote, bool]:
         """Process one incoming draft and save it. Returns (quote, created).

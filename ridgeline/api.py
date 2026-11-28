@@ -160,7 +160,7 @@ def process_sample_drafts(svc: Service) -> list[Quote]:
 
 
 @app.get("/sample-drafts/routing-results")
-def sample_routing_results(svc: Service) -> dict:
+def sample_routing_results(svc: Service) -> list[dict]:
     """Same document as scripts/process_drafts.py writes to outputs/routing_results.json. Nothing is saved."""
     return svc.routing_results(svc.load_sample_drafts())
 

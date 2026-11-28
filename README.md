@@ -23,7 +23,7 @@ ridgeline/
   seed.py                    Loads the sample drafts into the quotes database
 scripts/process_drafts.py    Processes all drafts and writes outputs/routing_results.json
 outputs/routing_results.json Result for the 10 sample drafts
-tests/                       pytest suite (82 tests)
+tests/                       pytest suite (90 tests)
 ```
 
 Input data provided by Ridgeline:
@@ -59,7 +59,30 @@ python scripts/process_drafts.py
 python scripts/process_drafts.py --drafts other_drafts.json --out outputs/other.json
 ```
 
-Money and percentages are rounded to 2 decimals, and fields that don't apply are `null` (for example, prices on a duplicate, or the tier approver on a quote the specialist signs off alone). The script doesn't save anything to the quotes database.
+The file is a JSON list with one object per draft:
+
+```json
+{
+  "draft_id": "DQ-24109",
+  "status": "approver_required",
+  "net_total": 1409.86,
+  "effective_discount_pct": 18.36,
+  "approver_id": "U04",
+  "specialist_review_flags": [
+    {"line": 3, "reason": "extraction confidence 0.79"},
+    {"line": 6, "reason": "stale stock reading, 50h old (as of 2026-10-10T08:00:00-05:00)"}
+  ],
+  "duplicate_of": null
+}
+```
+
+- `status` is `specialist_only`, `approver_required` or `duplicate`.
+- `net_total` and `effective_discount_pct` are rounded to 2 decimals.
+- `approver_id` already has any backup applied.
+- `specialist_review_flags` is `[]` when there are none. A flag with `"line": null` applies to the whole quote, such as stale reporting data, or the stock API failing for every line.
+- Values that don't apply are `null`: pricing and approver on a duplicate, and the approver on a `specialist_only` quote.
+
+The script doesn't save anything to the quotes database.
 
 **Run the API** and open the interactive docs at http://localhost:8000/docs:
 
@@ -86,6 +109,23 @@ Every request needs an `X-User-Id` header containing an `approver_id` from `repo
 ```bash
 python -m pytest
 ```
+
+To run only the approval-rule tests (one per tier, the backup approver and the duplicate):
+
+```bash
+python -m pytest tests/test_results.py -k "tier or backup or duplicate" -v
+```
+
+| Test | Covers |
+|---|---|
+| `test_tier_specialist_only` | Effective discount 15% or less and net under $25,000, including exactly 15% |
+| `test_tier_regional_manager_by_discount` | Over 15% up to 25%, routed to the customer's regional manager, including exactly 25% |
+| `test_tier_regional_manager_by_net_total` | Net total $25,000 or more at a low discount, and $24,998.40 staying with the specialist |
+| `test_tier_vp` | Over 25%, including DQ-24103, where the contract price lifts 22% proposed to 26.22% effective |
+| `test_backup_approver` | U02 is out, so DQ-24106 and DQ-24109 go to backup U04 |
+| `test_duplicate` | DQ-24110 is reported as a duplicate of DQ-24102 with no approver |
+
+The rest of the suite covers pricing, stock retries, backup chains and loops, rule validation, permissions, the audit log, and the format of `outputs/routing_results.json` (including the committed file itself).
 
 **Settings** (environment variables):
 
@@ -144,7 +184,7 @@ Because the discount stacks on top of contract prices, the effective discount ca
 - **Concurrent approvals are safe.** Each quote has a version number; if two people act on the same quote at once, the second gets a 409 instead of overwriting the first.
 - **Intake is idempotent.** Re-sending a draft with the same `draft_id` returns the stored quote instead of creating a second one.
 - **Exact thresholds.** Routing compares the exact effective discount, not the rounded one, so a quote at 15.004% still goes to a regional manager.
-- **Tests.** 82 tests cover the expected totals and routing for every sample draft, tier boundaries, backups and loops, duplicates, stock retries and failures, permissions, the audit log, rule validation, and the output file format.
+- **Tests.** 90 tests cover the expected totals and routing for every sample draft, tier boundaries, backups and loops, duplicates, stock retries and failures, permissions, the audit log, rule validation, and the output file format.
 
 ## Production
 
