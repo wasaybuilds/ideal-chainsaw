@@ -1,0 +1,1 @@
+"""Ridgeline quote approval service."""
