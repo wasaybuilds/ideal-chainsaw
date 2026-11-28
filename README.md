@@ -6,6 +6,8 @@ The service only ever reads from SAP data. It never writes to SAP or to the repo
 
 ## Repository
 
+**GitHub:** https://github.com/wasaybuilds/ideal-chainsaw
+
 ```
 config/approval_rules.yaml   Approval policy as configuration (thresholds, tiers, limits)
 ridgeline/
@@ -45,6 +47,8 @@ python -m venv .venv
 .venv/Scripts/activate          # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+Settings are read from `RIDGELINE_*` environment variables; every one has a working default. See `.env.example` for the full list (copy it to `.env` only if you need to override something).
 
 Start the mock stock API (port 8080; 10% of requests fail on purpose, set `MOCK_FAILURE_RATE=0` to turn that off):
 
@@ -188,7 +192,53 @@ Because the discount stacks on top of contract prices, the effective discount ca
 
 ## Production
 
-Before this goes live:
+```mermaid
+flowchart LR
+    subgraph RL["Ridgeline network"]
+        SAP[("SAP ERP<br/>system of record")]
+        RDB[("Reporting DB<br/>nightly export")]
+        STOCK["Stock API<br/>hourly, read-only"]
+        SSO["SSO / directory"]
+    end
+    EXT["Extraction service<br/>RFQ to draft quote"] -->|POST /drafts| SVC
+    SAP -. "nightly export (Ridgeline IT)" .-> RDB
+    RDB -->|"read-only user, snapshot per export"| SVC
+    STOCK -->|"GET only, timeout + retries"| SVC
+    SSO -->|"user + role"| SVC
+    SVC["Quote Approval Service<br/>container, 2+ instances"] <--> PG[("Postgres<br/>quotes + append-only audit log")]
+    RULES[("Approval rules<br/>versioned config")] --> SVC
+    SVC -->|"quote reached you"| NOTIFY["Teams / email<br/>to approver"]
+    APPROVER["Specialist / manager / VP"] -->|"approve / reject"| SVC
+    SVC -->|"approved quote PDF"| SALES["Sales rep sends<br/>to customer"]
+    SVC --> MON["Metrics, logs, alerts"]
+    SVC -.-x|"never writes"| SAP
+```
+
+**How it is deployed and connects without writing to SAP**
+
+- Runs as a container (two or more instances behind a load balancer) inside Ridgeline's network, next to the reporting replica and the stock API.
+- Reads the reporting DB with a read-only database user and keeps a read-only snapshot per export. Calls the stock API with GET only.
+- Holds **no SAP credentials at all**, so it cannot write to SAP even by mistake. Its own state (quotes, approvals, audit log) lives in its own Postgres database.
+- An approved quote leaves as a PDF or email the sales rep sends. If SAP write access is approved later, a separate adapter can create the SAP quote from the approved record and its audit trail.
+
+**What to monitor**
+
+- **Time from draft to approval** (p50 and p90, by tier and by approver). This is the number the project exists to improve: 4 to 6 hours today for quotes over 15%.
+- Quotes waiting per approver and the age of the oldest one, with an alert when a quote waits more than 2 hours (escalate to the backup).
+- Stock API error rate, retries per call, and how many quotes were flagged "stock unavailable".
+- Age of the reporting export, with an alert past 36 hours (the Oct 12 export never arrived in the sample data).
+- Share of quotes with specialist flags, by reason, as a signal of extraction quality; rule reloads and rejected rule files.
+
+**Changing approval rules without a code release**
+
+- Thresholds, tiers, staleness limits and the duplicate window already live in `config/approval_rules.yaml`, are validated strictly, and are reloaded when the file changes (a bad edit keeps the last good rules).
+- In production the rules move to a versioned table edited through a small admin screen, with a second person approving each change.
+- Each quote records the rule version it was routed under, and every rule change goes into the audit log.
+- Approvers, regions, backups and out-of-office dates come from the reporting DB or HR directory, so they change without a deploy.
+
+**With two more weeks**
+
+In priority order, these are what I'd build before go-live:
 
 - **Authentication.** `X-User-Id` is a stand-in. Replace it with Ridgeline's single sign-on, and map users to approvers from a maintained directory rather than the nightly CSV.
 - **Editing quotes.** `PATCH /quotes/{id}` is a stub. A real edit must re-price the quote, re-check stock, re-route it under the current rules, reset every approval already given, and audit the before and after value of each changed field. Any manual price change needs its own approval (policy rule 2).
