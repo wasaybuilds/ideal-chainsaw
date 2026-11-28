@@ -7,9 +7,10 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sqlite3
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -32,10 +33,24 @@ CREATE TABLE export_metadata (key TEXT PRIMARY KEY, value TEXT);
 TABLES = ["products", "customers", "contract_prices", "approvers"]
 
 
+def ensure_snapshot(csv_dir: Path, snapshot_dir: Path) -> Path:
+    """Return the snapshot for the current export, building it if it doesn't exist yet.
+
+    One file per export (named by exported_at), so running processes keep reading
+    their file while a newer export gets its own. Never overwrites an open file.
+    """
+    meta = json.loads((csv_dir / "export_metadata.json").read_text(encoding="utf-8"))
+    stamp = datetime.fromisoformat(meta["exported_at"]).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    path = snapshot_dir / f"reporting_snapshot_{stamp}.sqlite"
+    if not path.exists():
+        build_snapshot(csv_dir, path)
+    return path
+
+
 def build_snapshot(csv_dir: Path, db_path: Path) -> None:
-    """(Re)build the local snapshot from the CSV export. Prices are stored as text to keep them exact."""
+    """Build a snapshot from the CSV export. Prices are stored as text to keep them exact."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = db_path.with_suffix(".tmp")
+    tmp = db_path.with_name(f"{db_path.stem}.{os.getpid()}.tmp")
     tmp.unlink(missing_ok=True)
     con = sqlite3.connect(tmp)
     try:
@@ -55,7 +70,13 @@ def build_snapshot(csv_dir: Path, db_path: Path) -> None:
         con.commit()
     finally:
         con.close()
-    tmp.replace(db_path)
+    try:
+        tmp.replace(db_path)
+    except PermissionError:
+        # Another process built the same snapshot first and has it open (Windows); theirs is identical.
+        tmp.unlink(missing_ok=True)
+        if not db_path.exists():
+            raise
 
 
 @dataclass(frozen=True)

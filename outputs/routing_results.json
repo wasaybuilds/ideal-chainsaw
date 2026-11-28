@@ -1,0 +1,1273 @@
+{
+  "processed_as_of": "2026-10-12T09:30:00-05:00",
+  "reporting_exported_at": "2026-10-11T02:00:00-05:00",
+  "rules_file": "approval_rules.yaml",
+  "draft_count": 10,
+  "results": [
+    {
+      "draft_id": "DQ-24101",
+      "rfq_id": "RFQ-1009",
+      "customer_id": "C1002",
+      "customer_name": "Desert Sun Plastics",
+      "region": "West",
+      "prepared_by": "S01",
+      "created_at": "2026-10-12T08:05:00-05:00",
+      "status": "awaiting_final_signoff",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 8.0,
+      "list_total": 473.08,
+      "net_total": 435.23,
+      "effective_discount_pct": 8.0,
+      "fully_priced": true,
+      "approval_tier": "specialist_only",
+      "tier_reason": null,
+      "tier_approver_role": null,
+      "tier_approver_required": null,
+      "tier_approver_assigned": null,
+      "backup_used": null,
+      "backup_chain": null,
+      "final_signoff_specialist": "S01",
+      "needs_specialist_review": false,
+      "approval_steps": [
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S01",
+          "assigned_approver": "S01",
+          "reason": "a quote specialist signs off every quote (tier specialist_only: no manager approval needed)"
+        }
+      ],
+      "flags": [],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL104165",
+          "quantity": 30,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 9.3,
+          "unit_price": 9.3,
+          "contract_valid_to": null,
+          "line_list_total": 279.0,
+          "line_net_total": 256.68,
+          "stock_status": "ok",
+          "stock_total_available": 53,
+          "stock_by_warehouse": {
+            "DAL": 25,
+            "PHX": 28,
+            "ATL": 0
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL134671",
+          "quantity": 8,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 12.76,
+          "unit_price": 12.76,
+          "contract_valid_to": null,
+          "line_list_total": 102.08,
+          "line_net_total": 93.91,
+          "stock_status": "ok",
+          "stock_total_available": 231,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 95,
+            "ATL": 56
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL159429",
+          "quantity": 2,
+          "unit": "BX",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 46.0,
+          "unit_price": 46.0,
+          "contract_valid_to": null,
+          "line_list_total": 92.0,
+          "line_net_total": 84.64,
+          "stock_status": "ok",
+          "stock_total_available": 161,
+          "stock_by_warehouse": {
+            "DAL": 67,
+            "PHX": 45,
+            "ATL": 49
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24102",
+      "rfq_id": "RFQ-1010",
+      "customer_id": "C1008",
+      "customer_name": "Granite Peak Mining",
+      "region": "West",
+      "prepared_by": "S02",
+      "created_at": "2026-10-12T08:11:00-05:00",
+      "status": "awaiting_approval",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 18.0,
+      "list_total": 161.54,
+      "net_total": 132.46,
+      "effective_discount_pct": 18.0,
+      "fully_priced": true,
+      "approval_tier": "regional_manager",
+      "tier_reason": "effective_discount_pct > 15",
+      "tier_approver_role": "regional_manager",
+      "tier_approver_required": "U01",
+      "tier_approver_assigned": "U01",
+      "backup_used": false,
+      "backup_chain": null,
+      "final_signoff_specialist": "S02",
+      "needs_specialist_review": false,
+      "approval_steps": [
+        {
+          "step": "tier_approval",
+          "role": "regional_manager",
+          "required_approver": "U01",
+          "assigned_approver": "U01",
+          "reason": "tier regional_manager: effective_discount_pct > 15"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S02",
+          "assigned_approver": "S02",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL142504",
+          "quantity": 3,
+          "unit": "BX",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 19.0,
+          "unit_price": 19.0,
+          "contract_valid_to": null,
+          "line_list_total": 57.0,
+          "line_net_total": 46.74,
+          "stock_status": "ok",
+          "stock_total_available": 94,
+          "stock_by_warehouse": {
+            "DAL": 18,
+            "PHX": 76,
+            "ATL": 0
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL153354",
+          "quantity": 5,
+          "unit": "BX",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 14.5,
+          "unit_price": 14.5,
+          "contract_valid_to": null,
+          "line_list_total": 72.5,
+          "line_net_total": 59.45,
+          "stock_status": "ok",
+          "stock_total_available": 66,
+          "stock_by_warehouse": {
+            "DAL": 0,
+            "PHX": 56,
+            "ATL": 10
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL165909",
+          "quantity": 4,
+          "unit": "PK",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 8.01,
+          "unit_price": 8.01,
+          "contract_valid_to": null,
+          "line_list_total": 32.04,
+          "line_net_total": 26.27,
+          "stock_status": "ok",
+          "stock_total_available": 232,
+          "stock_by_warehouse": {
+            "DAL": 42,
+            "PHX": 114,
+            "ATL": 76
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24103",
+      "rfq_id": "RFQ-1011",
+      "customer_id": "C1007",
+      "customer_name": "Clearwater Bottling Co.",
+      "region": "Central",
+      "prepared_by": "S01",
+      "created_at": "2026-10-12T08:20:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 22.0,
+      "list_total": 987.82,
+      "net_total": 728.8,
+      "effective_discount_pct": 26.22,
+      "fully_priced": true,
+      "approval_tier": "vp_sales",
+      "tier_reason": "effective_discount_pct > 25",
+      "tier_approver_role": "vp_sales",
+      "tier_approver_required": "U05",
+      "tier_approver_assigned": "U05",
+      "backup_used": false,
+      "backup_chain": null,
+      "final_signoff_specialist": "S01",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S01",
+          "assigned_approver": "S01",
+          "reason": "resolve flags before routing: not_in_stock_api"
+        },
+        {
+          "step": "tier_approval",
+          "role": "vp_sales",
+          "required_approver": "U05",
+          "assigned_approver": "U05",
+          "reason": "tier vp_sales: effective_discount_pct > 25"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S01",
+          "assigned_approver": "S01",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [
+        {
+          "line": 3,
+          "part_number": "RL120374",
+          "code": "not_in_stock_api",
+          "message": "Part not found in the stock API: backorder, substitute or remove."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL178907",
+          "quantity": 12,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "contract",
+          "list_price": 11.21,
+          "unit_price": 9.53,
+          "contract_valid_to": "2026-12-31",
+          "line_list_total": 134.52,
+          "line_net_total": 89.2,
+          "stock_status": "ok",
+          "stock_total_available": 287,
+          "stock_by_warehouse": {
+            "DAL": 122,
+            "PHX": 89,
+            "ATL": 76
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL125203",
+          "quantity": 4,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 19.25,
+          "unit_price": 19.25,
+          "contract_valid_to": null,
+          "line_list_total": 77.0,
+          "line_net_total": 60.06,
+          "stock_status": "ok",
+          "stock_total_available": 311,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 115,
+            "ATL": 116
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL120374",
+          "quantity": 25,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 11.9,
+          "unit_price": 11.9,
+          "contract_valid_to": null,
+          "line_list_total": 297.5,
+          "line_net_total": 232.05,
+          "stock_status": "not_found",
+          "stock_total_available": null,
+          "stock_by_warehouse": null,
+          "stock_as_of": null,
+          "flags": [
+            "not_in_stock_api"
+          ]
+        },
+        {
+          "line": 4,
+          "part_number": "RL194646",
+          "quantity": 6,
+          "unit": "EA",
+          "extraction_confidence": 0.88,
+          "price_source": "contract",
+          "list_price": 37.0,
+          "unit_price": 31.45,
+          "contract_valid_to": "2026-12-31",
+          "line_list_total": 222.0,
+          "line_net_total": 147.19,
+          "stock_status": "ok",
+          "stock_total_available": 245,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 70,
+            "ATL": 95
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 5,
+          "part_number": "RL131850",
+          "quantity": 12,
+          "unit": "PR",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 6.9,
+          "unit_price": 6.9,
+          "contract_valid_to": null,
+          "line_list_total": 82.8,
+          "line_net_total": 64.58,
+          "stock_status": "ok",
+          "stock_total_available": 146,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 40,
+            "ATL": 26
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 6,
+          "part_number": "RL185180",
+          "quantity": 3,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 58.0,
+          "unit_price": 58.0,
+          "contract_valid_to": null,
+          "line_list_total": 174.0,
+          "line_net_total": 135.72,
+          "stock_status": "ok",
+          "stock_total_available": 290,
+          "stock_by_warehouse": {
+            "DAL": 94,
+            "PHX": 137,
+            "ATL": 59
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24104",
+      "rfq_id": "RFQ-1012",
+      "customer_id": "C1005",
+      "customer_name": "Bayou Marine Services",
+      "region": "East",
+      "prepared_by": "S03",
+      "created_at": "2026-10-12T08:34:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 30.0,
+      "list_total": 3130.0,
+      "net_total": 2191.0,
+      "effective_discount_pct": 30.0,
+      "fully_priced": true,
+      "approval_tier": "vp_sales",
+      "tier_reason": "effective_discount_pct > 25",
+      "tier_approver_role": "vp_sales",
+      "tier_approver_required": "U05",
+      "tier_approver_assigned": "U05",
+      "backup_used": false,
+      "backup_chain": null,
+      "final_signoff_specialist": "S03",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S03",
+          "assigned_approver": "S03",
+          "reason": "resolve flags before routing: stale_stock"
+        },
+        {
+          "step": "tier_approval",
+          "role": "vp_sales",
+          "required_approver": "U05",
+          "assigned_approver": "U05",
+          "reason": "tier vp_sales: effective_discount_pct > 25"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S03",
+          "assigned_approver": "S03",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [
+        {
+          "line": 1,
+          "part_number": "RL107944",
+          "code": "stale_stock",
+          "message": "Stock reading is 50h old (as of 2026-10-10T08:00:00-05:00); confirm stock."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL107944",
+          "quantity": 20,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 96.0,
+          "unit_price": 96.0,
+          "contract_valid_to": null,
+          "line_list_total": 1920.0,
+          "line_net_total": 1344.0,
+          "stock_status": "ok",
+          "stock_total_available": 226,
+          "stock_by_warehouse": {
+            "DAL": 92,
+            "PHX": 101,
+            "ATL": 33
+          },
+          "stock_as_of": "2026-10-10T08:00:00-05:00",
+          "flags": [
+            "stale_stock"
+          ]
+        },
+        {
+          "line": 2,
+          "part_number": "RL195448",
+          "quantity": 10,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 121.0,
+          "unit_price": 121.0,
+          "contract_valid_to": null,
+          "line_list_total": 1210.0,
+          "line_net_total": 847.0,
+          "stock_status": "ok",
+          "stock_total_available": 175,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 48,
+            "ATL": 47
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24105",
+      "rfq_id": "RFQ-1013",
+      "customer_id": "C1004",
+      "customer_name": "Kowalski Machine Works",
+      "region": "Central",
+      "prepared_by": "S02",
+      "created_at": "2026-10-12T08:41:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 5.0,
+      "list_total": 496.0,
+      "net_total": 471.2,
+      "effective_discount_pct": 5.0,
+      "fully_priced": true,
+      "approval_tier": "specialist_only",
+      "tier_reason": null,
+      "tier_approver_role": null,
+      "tier_approver_required": null,
+      "tier_approver_assigned": null,
+      "backup_used": null,
+      "backup_chain": null,
+      "final_signoff_specialist": "S02",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S02",
+          "assigned_approver": "S02",
+          "reason": "resolve flags before routing: low_confidence"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S02",
+          "assigned_approver": "S02",
+          "reason": "a quote specialist signs off every quote (tier specialist_only: no manager approval needed)"
+        }
+      ],
+      "flags": [
+        {
+          "line": 3,
+          "part_number": "RL195561",
+          "code": "low_confidence",
+          "message": "Extraction confidence 0.62 is below 0.85; check part, quantity and unit against the RFQ."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL104165",
+          "quantity": 30,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 9.3,
+          "unit_price": 9.3,
+          "contract_valid_to": null,
+          "line_list_total": 279.0,
+          "line_net_total": 265.05,
+          "stock_status": "ok",
+          "stock_total_available": 53,
+          "stock_by_warehouse": {
+            "DAL": 25,
+            "PHX": 28,
+            "ATL": 0
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL177128",
+          "quantity": 50,
+          "unit": "EA",
+          "extraction_confidence": 0.91,
+          "price_source": "list",
+          "list_price": 2.9,
+          "unit_price": 2.9,
+          "contract_valid_to": null,
+          "line_list_total": 145.0,
+          "line_net_total": 137.75,
+          "stock_status": "ok",
+          "stock_total_available": 194,
+          "stock_by_warehouse": {
+            "DAL": 144,
+            "PHX": 26,
+            "ATL": 24
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL195561",
+          "quantity": 1,
+          "unit": "CS",
+          "extraction_confidence": 0.62,
+          "price_source": "list",
+          "list_price": 72.0,
+          "unit_price": 72.0,
+          "contract_valid_to": null,
+          "line_list_total": 72.0,
+          "line_net_total": 68.4,
+          "stock_status": "ok",
+          "stock_total_available": 209,
+          "stock_by_warehouse": {
+            "DAL": 84,
+            "PHX": 51,
+            "ATL": 74
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": [
+            "low_confidence"
+          ]
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24106",
+      "rfq_id": "RFQ-1014",
+      "customer_id": "C1001",
+      "customer_name": "Halvorsen Packaging",
+      "region": "Central",
+      "prepared_by": "S03",
+      "created_at": "2026-10-12T08:50:00-05:00",
+      "status": "awaiting_approval",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 5.0,
+      "list_total": 50160.0,
+      "net_total": 47652.0,
+      "effective_discount_pct": 5.0,
+      "fully_priced": true,
+      "approval_tier": "regional_manager",
+      "tier_reason": "net_total >= 25000",
+      "tier_approver_role": "regional_manager",
+      "tier_approver_required": "U02",
+      "tier_approver_assigned": "U04",
+      "backup_used": true,
+      "backup_chain": [
+        "U02 Tom Becker out 2026-10-12..2026-10-16 -> U04 Grant Holloway"
+      ],
+      "final_signoff_specialist": "S03",
+      "needs_specialist_review": false,
+      "approval_steps": [
+        {
+          "step": "tier_approval",
+          "role": "regional_manager",
+          "required_approver": "U02",
+          "assigned_approver": "U04",
+          "reason": "tier regional_manager: net_total >= 25000"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S03",
+          "assigned_approver": "S03",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL109071",
+          "quantity": 40,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 1174.0,
+          "unit_price": 1174.0,
+          "contract_valid_to": null,
+          "line_list_total": 46960.0,
+          "line_net_total": 44612.0,
+          "stock_status": "ok",
+          "stock_total_available": 44,
+          "stock_by_warehouse": {
+            "DAL": 18,
+            "PHX": 14,
+            "ATL": 12
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL115129",
+          "quantity": 80,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 17.5,
+          "unit_price": 17.5,
+          "contract_valid_to": null,
+          "line_list_total": 1400.0,
+          "line_net_total": 1330.0,
+          "stock_status": "ok",
+          "stock_total_available": 106,
+          "stock_by_warehouse": {
+            "DAL": 47,
+            "PHX": 0,
+            "ATL": 59
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL185717",
+          "quantity": 80,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 22.5,
+          "unit_price": 22.5,
+          "contract_valid_to": null,
+          "line_list_total": 1800.0,
+          "line_net_total": 1710.0,
+          "stock_status": "ok",
+          "stock_total_available": 103,
+          "stock_by_warehouse": {
+            "DAL": 0,
+            "PHX": 67,
+            "ATL": 36
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24107",
+      "rfq_id": "RFQ-1015",
+      "customer_id": "C1003",
+      "customer_name": "Mesa Fabrication",
+      "region": "West",
+      "prepared_by": "S01",
+      "created_at": "2026-10-12T09:02:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 12.0,
+      "list_total": 539.5,
+      "net_total": 456.54,
+      "effective_discount_pct": 15.38,
+      "fully_priced": true,
+      "approval_tier": "regional_manager",
+      "tier_reason": "effective_discount_pct > 15",
+      "tier_approver_role": "regional_manager",
+      "tier_approver_required": "U01",
+      "tier_approver_assigned": "U01",
+      "backup_used": false,
+      "backup_chain": null,
+      "final_signoff_specialist": "S01",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S01",
+          "assigned_approver": "S01",
+          "reason": "resolve flags before routing: expired_contract"
+        },
+        {
+          "step": "tier_approval",
+          "role": "regional_manager",
+          "required_approver": "U01",
+          "assigned_approver": "U01",
+          "reason": "tier regional_manager: effective_discount_pct > 15"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S01",
+          "assigned_approver": "S01",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [
+        {
+          "line": 1,
+          "part_number": "RL171482",
+          "code": "expired_contract",
+          "message": "Contract price 6.89 expired 2025-12-31; list price used."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL171482",
+          "quantity": 20,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 8.4,
+          "unit_price": 8.4,
+          "contract_valid_to": null,
+          "line_list_total": 168.0,
+          "line_net_total": 147.84,
+          "stock_status": "ok",
+          "stock_total_available": 258,
+          "stock_by_warehouse": {
+            "DAL": 101,
+            "PHX": 91,
+            "ATL": 66
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": [
+            "expired_contract"
+          ]
+        },
+        {
+          "line": 2,
+          "part_number": "RL112676",
+          "quantity": 10,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 12.04,
+          "unit_price": 12.04,
+          "contract_valid_to": null,
+          "line_list_total": 120.4,
+          "line_net_total": 105.95,
+          "stock_status": "ok",
+          "stock_total_available": 215,
+          "stock_by_warehouse": {
+            "DAL": 66,
+            "PHX": 92,
+            "ATL": 57
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL159429",
+          "quantity": 3,
+          "unit": "BX",
+          "extraction_confidence": 0.97,
+          "price_source": "contract",
+          "list_price": 46.0,
+          "unit_price": 39.1,
+          "contract_valid_to": "2026-12-31",
+          "line_list_total": 138.0,
+          "line_net_total": 103.22,
+          "stock_status": "ok",
+          "stock_total_available": 161,
+          "stock_by_warehouse": {
+            "DAL": 67,
+            "PHX": 45,
+            "ATL": 49
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 4,
+          "part_number": "RL165435",
+          "quantity": 2,
+          "unit": "BX",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 56.55,
+          "unit_price": 56.55,
+          "contract_valid_to": null,
+          "line_list_total": 113.1,
+          "line_net_total": 99.53,
+          "stock_status": "ok",
+          "stock_total_available": 217,
+          "stock_by_warehouse": {
+            "DAL": 96,
+            "PHX": 86,
+            "ATL": 35
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24108",
+      "rfq_id": "RFQ-1016",
+      "customer_id": "C1009",
+      "customer_name": "Lakeshore Foods",
+      "region": "East",
+      "prepared_by": "S02",
+      "created_at": "2026-10-12T09:10:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 10.0,
+      "list_total": 1686.0,
+      "net_total": 1517.4,
+      "effective_discount_pct": 10.0,
+      "fully_priced": true,
+      "approval_tier": "specialist_only",
+      "tier_reason": null,
+      "tier_approver_role": null,
+      "tier_approver_required": null,
+      "tier_approver_assigned": null,
+      "backup_used": null,
+      "backup_chain": null,
+      "final_signoff_specialist": "S02",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S02",
+          "assigned_approver": "S02",
+          "reason": "resolve flags before routing: out_of_stock"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S02",
+          "assigned_approver": "S02",
+          "reason": "a quote specialist signs off every quote (tier specialist_only: no manager approval needed)"
+        }
+      ],
+      "flags": [
+        {
+          "line": 1,
+          "part_number": "RL110322",
+          "code": "out_of_stock",
+          "message": "Out of stock in all warehouses: backorder, substitute or remove."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL110322",
+          "quantity": 2,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 618.0,
+          "unit_price": 618.0,
+          "contract_valid_to": null,
+          "line_list_total": 1236.0,
+          "line_net_total": 1112.4,
+          "stock_status": "ok",
+          "stock_total_available": 0,
+          "stock_by_warehouse": {
+            "DAL": 0,
+            "PHX": 0,
+            "ATL": 0
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": [
+            "out_of_stock"
+          ]
+        },
+        {
+          "line": 2,
+          "part_number": "RL118373",
+          "quantity": 40,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 2.4,
+          "unit_price": 2.4,
+          "contract_valid_to": null,
+          "line_list_total": 96.0,
+          "line_net_total": 86.4,
+          "stock_status": "ok",
+          "stock_total_available": 167,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 43,
+            "ATL": 44
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL184696",
+          "quantity": 3,
+          "unit": "CS",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 118.0,
+          "unit_price": 118.0,
+          "contract_valid_to": null,
+          "line_list_total": 354.0,
+          "line_net_total": 318.6,
+          "stock_status": "ok",
+          "stock_total_available": 350,
+          "stock_by_warehouse": {
+            "DAL": 129,
+            "PHX": 122,
+            "ATL": 99
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24109",
+      "rfq_id": "RFQ-1017",
+      "customer_id": "C1010",
+      "customer_name": "Tri-County Water District",
+      "region": "Central",
+      "prepared_by": "S03",
+      "created_at": "2026-10-12T09:18:00-05:00",
+      "status": "needs_specialist_review",
+      "is_duplicate": false,
+      "duplicate_of": null,
+      "proposed_discount_pct": 16.0,
+      "list_total": 1727.0,
+      "net_total": 1409.86,
+      "effective_discount_pct": 18.36,
+      "fully_priced": true,
+      "approval_tier": "regional_manager",
+      "tier_reason": "effective_discount_pct > 15",
+      "tier_approver_role": "regional_manager",
+      "tier_approver_required": "U02",
+      "tier_approver_assigned": "U04",
+      "backup_used": true,
+      "backup_chain": [
+        "U02 Tom Becker out 2026-10-12..2026-10-16 -> U04 Grant Holloway"
+      ],
+      "final_signoff_specialist": "S03",
+      "needs_specialist_review": true,
+      "approval_steps": [
+        {
+          "step": "specialist_review",
+          "role": "quote_specialist",
+          "required_approver": "S03",
+          "assigned_approver": "S03",
+          "reason": "resolve flags before routing: low_confidence, stale_stock"
+        },
+        {
+          "step": "tier_approval",
+          "role": "regional_manager",
+          "required_approver": "U02",
+          "assigned_approver": "U04",
+          "reason": "tier regional_manager: effective_discount_pct > 15"
+        },
+        {
+          "step": "final_signoff",
+          "role": "quote_specialist",
+          "required_approver": "S03",
+          "assigned_approver": "S03",
+          "reason": "a quote specialist signs off every quote"
+        }
+      ],
+      "flags": [
+        {
+          "line": 3,
+          "part_number": "RL172063",
+          "code": "low_confidence",
+          "message": "Extraction confidence 0.79 is below 0.85; check part, quantity and unit against the RFQ."
+        },
+        {
+          "line": 6,
+          "part_number": "RL107944",
+          "code": "stale_stock",
+          "message": "Stock reading is 50h old (as of 2026-10-10T08:00:00-05:00); confirm stock."
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "part_number": "RL134741",
+          "quantity": 15,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 19.0,
+          "unit_price": 19.0,
+          "contract_valid_to": null,
+          "line_list_total": 285.0,
+          "line_net_total": 239.4,
+          "stock_status": "ok",
+          "stock_total_available": 402,
+          "stock_by_warehouse": {
+            "DAL": 157,
+            "PHX": 127,
+            "ATL": 118
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 2,
+          "part_number": "RL179507",
+          "quantity": 10,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "contract",
+          "list_price": 27.0,
+          "unit_price": 22.14,
+          "contract_valid_to": "2026-12-31",
+          "line_list_total": 270.0,
+          "line_net_total": 185.98,
+          "stock_status": "ok",
+          "stock_total_available": 308,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 141,
+            "ATL": 87
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 3,
+          "part_number": "RL172063",
+          "quantity": 10,
+          "unit": "EA",
+          "extraction_confidence": 0.79,
+          "price_source": "list",
+          "list_price": 14.0,
+          "unit_price": 14.0,
+          "contract_valid_to": null,
+          "line_list_total": 140.0,
+          "line_net_total": 117.6,
+          "stock_status": "ok",
+          "stock_total_available": 146,
+          "stock_by_warehouse": {
+            "DAL": 23,
+            "PHX": 92,
+            "ATL": 31
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": [
+            "low_confidence"
+          ]
+        },
+        {
+          "line": 4,
+          "part_number": "RL118373",
+          "quantity": 40,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 2.4,
+          "unit_price": 2.4,
+          "contract_valid_to": null,
+          "line_list_total": 96.0,
+          "line_net_total": 80.64,
+          "stock_status": "ok",
+          "stock_total_available": 167,
+          "stock_by_warehouse": {
+            "DAL": 80,
+            "PHX": 43,
+            "ATL": 44
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 5,
+          "part_number": "RL124050",
+          "quantity": 40,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 3.2,
+          "unit_price": 3.2,
+          "contract_valid_to": null,
+          "line_list_total": 128.0,
+          "line_net_total": 107.52,
+          "stock_status": "ok",
+          "stock_total_available": 108,
+          "stock_by_warehouse": {
+            "DAL": 88,
+            "PHX": 3,
+            "ATL": 17
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        },
+        {
+          "line": 6,
+          "part_number": "RL107944",
+          "quantity": 6,
+          "unit": "EA",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 96.0,
+          "unit_price": 96.0,
+          "contract_valid_to": null,
+          "line_list_total": 576.0,
+          "line_net_total": 483.84,
+          "stock_status": "ok",
+          "stock_total_available": 226,
+          "stock_by_warehouse": {
+            "DAL": 92,
+            "PHX": 101,
+            "ATL": 33
+          },
+          "stock_as_of": "2026-10-10T08:00:00-05:00",
+          "flags": [
+            "stale_stock"
+          ]
+        },
+        {
+          "line": 7,
+          "part_number": "RL149009",
+          "quantity": 4,
+          "unit": "CS",
+          "extraction_confidence": 0.97,
+          "price_source": "list",
+          "list_price": 58.0,
+          "unit_price": 58.0,
+          "contract_valid_to": null,
+          "line_list_total": 232.0,
+          "line_net_total": 194.88,
+          "stock_status": "ok",
+          "stock_total_available": 242,
+          "stock_by_warehouse": {
+            "DAL": 141,
+            "PHX": 20,
+            "ATL": 81
+          },
+          "stock_as_of": "2026-10-12T08:00:00-05:00",
+          "flags": null
+        }
+      ]
+    },
+    {
+      "draft_id": "DQ-24110",
+      "rfq_id": "RFQ-1010",
+      "customer_id": "C1008",
+      "customer_name": null,
+      "region": null,
+      "prepared_by": "S02",
+      "created_at": "2026-10-12T09:25:00-05:00",
+      "status": "duplicate",
+      "is_duplicate": true,
+      "duplicate_of": "DQ-24102",
+      "proposed_discount_pct": 18.0,
+      "list_total": null,
+      "net_total": null,
+      "effective_discount_pct": null,
+      "fully_priced": null,
+      "approval_tier": null,
+      "tier_reason": null,
+      "tier_approver_role": null,
+      "tier_approver_required": null,
+      "tier_approver_assigned": null,
+      "backup_used": null,
+      "backup_chain": null,
+      "final_signoff_specialist": null,
+      "needs_specialist_review": null,
+      "approval_steps": null,
+      "flags": null,
+      "lines": null
+    }
+  ]
+}

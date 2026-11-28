@@ -21,7 +21,7 @@ SAMPLE_NOW = "2026-10-12T09:30:00-05:00"
 @dataclass(frozen=True)
 class Settings:
     reporting_dir: Path = PROJECT_ROOT / "reporting_db"
-    snapshot_db: Path = PROJECT_ROOT / "data" / "reporting_snapshot.sqlite"
+    snapshot_dir: Path = PROJECT_ROOT / "data"   # one reporting_snapshot_<exported_at>.sqlite per export
     quotes_db: Path = PROJECT_ROOT / "data" / "quotes.sqlite"
     rules_file: Path = PROJECT_ROOT / "config" / "approval_rules.yaml"
     drafts_file: Path = PROJECT_ROOT / "draft_quotes.json"
@@ -50,7 +50,7 @@ def load_settings() -> Settings:
     now = env("NOW", SAMPLE_NOW)
     return Settings(
         reporting_dir=Path(env("REPORTING_DIR", d.reporting_dir)),
-        snapshot_db=Path(env("SNAPSHOT_DB", d.snapshot_db)),
+        snapshot_dir=Path(env("SNAPSHOT_DIR", d.snapshot_dir)),
         quotes_db=Path(env("QUOTES_DB", d.quotes_db)),
         rules_file=Path(env("RULES_FILE", d.rules_file)),
         drafts_file=Path(env("DRAFTS_FILE", d.drafts_file)),

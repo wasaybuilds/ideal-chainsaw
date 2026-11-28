@@ -124,6 +124,14 @@ class StepKind(str, Enum):
     FINAL_SIGNOFF = "final_signoff"           # rule 1: specialist signs off every quote
 
 
+class StepStatus(str, Enum):
+    WAITING = "waiting"       # an earlier step is still open
+    PENDING = "pending"       # the current step
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    CANCELLED = "cancelled"   # never reached because an earlier step was rejected
+
+
 class ApprovalStep(BaseModel):
     kind: StepKind
     role: str
@@ -131,6 +139,10 @@ class ApprovalStep(BaseModel):
     assigned_approver: ApproverRef | None     # who actually gets it, after backups
     backup_chain: list[str] = []              # e.g. ["U02 Tom Becker out 2026-10-12..2026-10-16 -> U04"]
     reason: str
+    status: StepStatus = StepStatus.WAITING
+    decided_by: str | None = None
+    decided_at: datetime | None = None
+    comment: str | None = None
 
 
 class Routing(BaseModel):
@@ -142,16 +154,63 @@ class Routing(BaseModel):
     flags: list[Flag] = []
 
 
-class DraftStatus(str, Enum):
+class QuoteStatus(str, Enum):
     DUPLICATE = "duplicate"                               # rule 11: no approval request created
     NEEDS_SPECIALIST_REVIEW = "needs_specialist_review"   # flagged lines must be resolved first
-    AWAITING_APPROVAL = "awaiting_approval"
+    AWAITING_APPROVAL = "awaiting_approval"               # regional manager / VP
+    AWAITING_FINAL_SIGNOFF = "awaiting_final_signoff"     # specialist's final approval
+    APPROVED = "approved"
+    REJECTED = "rejected"
 
 
-class ProcessedDraft(BaseModel):
+class Quote(BaseModel):
     draft_id: str
     rfq_id: str
-    status: DraftStatus
+    customer_id: str
+    prepared_by: str
+    status: QuoteStatus
     duplicate_of: str | None = None
     pricing: PricedDraft | None = None
     routing: Routing | None = None
+    version: int = 1                  # bumped on every change, guards against concurrent updates
+
+
+# ---- API views ----
+
+class QuoteSummary(BaseModel):
+    draft_id: str
+    rfq_id: str
+    customer_id: str
+    customer_name: str | None
+    status: QuoteStatus
+    duplicate_of: str | None
+    tier: str | None
+    net_total: Decimal | None
+    effective_discount_pct: Decimal | None
+    current_step: StepKind | None
+    current_assignee: str | None      # approver_id the current step is routed to
+    updated_at: datetime
+
+
+class AuditEntry(BaseModel):
+    id: int
+    at: datetime
+    user_id: str
+    action: str
+    draft_id: str
+    status_before: str | None
+    status_after: str | None
+    details: dict = {}
+
+
+class QuoteDetail(BaseModel):
+    quote: Quote
+    audit: list[AuditEntry]
+
+
+class DecisionRequest(BaseModel):
+    comment: str | None = Field(default=None, max_length=2000)
+
+
+class RejectRequest(BaseModel):
+    comment: str = Field(min_length=1, max_length=2000)   # a rejection must say why

@@ -92,12 +92,6 @@ def route(priced: PricedDraft, prepared_by: str, rules: Rules,
         specialist = None
 
     steps: list[ApprovalStep] = []
-    if priced.needs_specialist_review:
-        flagged = sorted({f.code.value for f in priced.flags} |
-                         {f.code.value for l in priced.lines for f in l.flags})
-        steps.append(_step(StepKind.SPECIALIST_REVIEW, specialist_role, specialist, approvers, today,
-                           rules, f"resolve flags before routing: {', '.join(flagged)}", flags))
-
     if tier.approver is not None:
         required, problem = find_tier_approver(tier.approver, priced.region, approvers)
         if problem:
@@ -109,6 +103,14 @@ def route(priced: PricedDraft, prepared_by: str, rules: Rules,
                        "a quote specialist signs off every quote"
                        + ("" if tier.approver else f" (tier {tier.name}: no manager approval needed)"),
                        flags))
+
+    # Flagged lines, or a routing problem, put a specialist review in front of everything else.
+    flagged = sorted({f.code.value for f in priced.flags} |
+                     {f.code.value for l in priced.lines for f in l.flags} |
+                     {f.code.value for f in flags})
+    if flagged:
+        steps.insert(0, _step(StepKind.SPECIALIST_REVIEW, specialist_role, specialist, approvers, today,
+                              rules, f"resolve flags before routing: {', '.join(flagged)}", []))
 
     return Routing(tier=tier.name, matched_conditions=matched,
                    effective_discount_pct=priced.effective_discount_pct,
