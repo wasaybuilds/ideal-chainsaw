@@ -83,6 +83,28 @@ class ContractPrice:
     valid_to: date
 
 
+@dataclass(frozen=True)
+class Approver:
+    approver_id: str
+    name: str
+    role: str
+    region: str
+    backup_approver_id: str | None
+    out_of_office_from: date | None
+    out_of_office_to: date | None
+
+    def is_out(self, today: date) -> bool:
+        """Out-of-office dates are inclusive. A start with no end means out until further notice."""
+        if self.out_of_office_from is None:
+            return False
+        end = self.out_of_office_to or date.max
+        return self.out_of_office_from <= today <= end
+
+
+def _d(value: str | None) -> date | None:
+    return date.fromisoformat(value) if value else None
+
+
 class ReportingRepo:
     """Read-only queries against the snapshot."""
 
@@ -108,6 +130,12 @@ class ReportingRepo:
             return None
         return Product(r["part_number"], r["description"], r["unit"], Decimal(r["list_price"]),
                        r["status"], r["replaced_by"])
+
+    def get_approvers(self) -> dict[str, Approver]:
+        rows = self._con.execute("SELECT * FROM approvers").fetchall()
+        return {r["approver_id"]: Approver(
+            r["approver_id"], r["name"], r["role"], r["region"], r["backup_approver_id"],
+            _d(r["out_of_office_from"]), _d(r["out_of_office_to"])) for r in rows}
 
     def get_contract_prices(self, customer_id: str, part_number: str) -> list[ContractPrice]:
         rows = self._con.execute(

@@ -61,7 +61,8 @@ def stock_flags(reading: StockReading | None, now: datetime, max_age: timedelta)
 
 
 def price_draft(draft: Draft, repo: ReportingRepo, stock: dict[str, StockReading], *,
-                now: datetime, stock_max_age: timedelta, reporting_max_age: timedelta) -> PricedDraft:
+                now: datetime, stock_max_age: timedelta, reporting_max_age: timedelta,
+                min_confidence: float) -> PricedDraft:
     today = now.astimezone(BUSINESS_TZ).date()
     discount = draft.proposed_discount_pct / HUNDRED
     quote_flags: list[Flag] = []
@@ -84,6 +85,10 @@ def price_draft(draft: Draft, repo: ReportingRepo, stock: dict[str, StockReading
 
     for dl in draft.lines:
         line_stock, flags = stock_flags(stock.get(dl.part_number), now, stock_max_age)
+        if dl.extraction_confidence < min_confidence:
+            flags.insert(0, Flag(code=FlagCode.LOW_CONFIDENCE,
+                                 message=f"Extraction confidence {dl.extraction_confidence} is below "
+                                         f"{min_confidence}; check part, quantity and unit against the RFQ."))
         product = repo.get_product(dl.part_number)
 
         if product is None:

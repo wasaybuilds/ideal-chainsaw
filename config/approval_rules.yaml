@@ -1,0 +1,48 @@
+# Ridgeline quote approval rules (from approval_rules.md).
+#
+# Edit this file to change thresholds. The service reloads it automatically
+# when the file changes; no code change or restart is needed.
+# An invalid file is rejected and the last good rules stay in force.
+
+version: 1
+
+# Rules 8-10: lines that need a specialist before routing.
+specialist_review:
+  min_extraction_confidence: 0.85   # lines below this are always flagged, whatever the discount
+  max_stock_age_hours: 24
+  max_reporting_age_hours: 36
+
+# Rule 11: same rfq_id and same lines (part, quantity, unit) within this window.
+duplicates:
+  window_hours: 24
+
+# Rule 1: a quote specialist gives final approval on every quote.
+final_signoff:
+  role: quote_specialist
+  assign_to: preparer               # the specialist in the draft's prepared_by (their backup if out)
+
+# Rule 7: if the required approver is out of office, route to their backup_approver_id.
+backups:
+  follow_backup_chain: true         # keep following backups while the backup is also out
+
+# Who must approve, after specialist review.
+# Checked top to bottom: the first tier with a matching condition wins.
+# Metrics: effective_discount_pct (0-100), net_total (dollars).
+# Operators: ">", ">=", "<", "<=".
+approval_tiers:
+  - name: vp_sales
+    approver:
+      role: vp_sales
+    when_any:
+      - { metric: effective_discount_pct, op: ">", value: 25 }
+
+  - name: regional_manager
+    approver:
+      role: regional_manager
+      match_customer_region: true
+    when_any:
+      - { metric: effective_discount_pct, op: ">", value: 15 }
+      - { metric: net_total, op: ">=", value: 25000 }
+
+  - name: specialist_only            # discount 15% or less and net under $25,000
+    default: true

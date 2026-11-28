@@ -62,6 +62,15 @@ def test_stock_flags_from_fixture(repo, drafts, fixture_stock, price_kwargs):
     assert FlagCode.STALE_STOCK in codes(p104.lines[0])                # RL107944, 50h old
 
 
+def test_low_confidence_lines_flagged(repo, drafts, fixture_stock, price_kwargs):
+    p105 = price_draft(drafts["DQ-24105"], repo, fixture_stock, **price_kwargs)
+    assert [FlagCode.LOW_CONFIDENCE in codes(l) for l in p105.lines] == [False, False, True]   # 0.62
+    p109 = price_draft(drafts["DQ-24109"], repo, fixture_stock, **price_kwargs)
+    assert FlagCode.LOW_CONFIDENCE in codes(p109.lines[2])                                     # 0.79
+    p103 = price_draft(drafts["DQ-24103"], repo, fixture_stock, **price_kwargs)
+    assert FlagCode.LOW_CONFIDENCE not in codes(p103.lines[3])                                 # 0.88 is fine
+
+
 def test_clean_draft_has_no_flags(repo, drafts, fixture_stock, price_kwargs):
     p = price_draft(drafts["DQ-24101"], repo, fixture_stock, **price_kwargs)
     assert not p.needs_specialist_review

@@ -5,7 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field
 
 
 # ---- Input: drafts as produced by the extraction team ----
@@ -23,7 +23,7 @@ class Draft(BaseModel):
     draft_id: str
     rfq_id: str
     customer_id: str
-    created_at: datetime
+    created_at: AwareDatetime
     prepared_by: str
     proposed_discount_pct: Decimal = Field(ge=0, lt=100)
     lines: list[DraftLine]
@@ -34,6 +34,7 @@ class Draft(BaseModel):
 
 class FlagCode(str, Enum):
     # line level
+    LOW_CONFIDENCE = "low_confidence"              # rule 8: always flagged, whatever the discount
     EXPIRED_CONTRACT = "expired_contract"          # rule 4: list price used instead
     PART_NOT_IN_CATALOG = "part_not_in_catalog"    # cannot price the line
     PART_DISCONTINUED = "part_discontinued"
@@ -44,6 +45,7 @@ class FlagCode(str, Enum):
     # quote level
     STALE_REPORTING_DATA = "stale_reporting_data"  # rule 10: export older than 36h
     UNKNOWN_CUSTOMER = "unknown_customer"
+    NO_AVAILABLE_APPROVER = "no_available_approver"
 
 
 class Flag(BaseModel):
@@ -106,3 +108,50 @@ class PricedDraft(BaseModel):
     fully_priced: bool
     flags: list[Flag] = []           # quote-level flags
     needs_specialist_review: bool    # any quote or line flag
+
+
+# ---- Routing ----
+
+class ApproverRef(BaseModel):
+    approver_id: str
+    name: str
+    role: str
+
+
+class StepKind(str, Enum):
+    SPECIALIST_REVIEW = "specialist_review"   # rules 8-10: fix flagged lines before routing
+    TIER_APPROVAL = "tier_approval"           # regional manager or VP
+    FINAL_SIGNOFF = "final_signoff"           # rule 1: specialist signs off every quote
+
+
+class ApprovalStep(BaseModel):
+    kind: StepKind
+    role: str
+    required_approver: ApproverRef | None     # who the rule points at
+    assigned_approver: ApproverRef | None     # who actually gets it, after backups
+    backup_chain: list[str] = []              # e.g. ["U02 Tom Becker out 2026-10-12..2026-10-16 -> U04"]
+    reason: str
+
+
+class Routing(BaseModel):
+    tier: str
+    matched_conditions: list[str]
+    effective_discount_pct: Decimal | None
+    net_total: Decimal
+    steps: list[ApprovalStep]
+    flags: list[Flag] = []
+
+
+class DraftStatus(str, Enum):
+    DUPLICATE = "duplicate"                               # rule 11: no approval request created
+    NEEDS_SPECIALIST_REVIEW = "needs_specialist_review"   # flagged lines must be resolved first
+    AWAITING_APPROVAL = "awaiting_approval"
+
+
+class ProcessedDraft(BaseModel):
+    draft_id: str
+    rfq_id: str
+    status: DraftStatus
+    duplicate_of: str | None = None
+    pricing: PricedDraft | None = None
+    routing: Routing | None = None

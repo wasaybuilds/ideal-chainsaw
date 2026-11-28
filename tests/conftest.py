@@ -41,4 +41,16 @@ def fixture_stock(drafts) -> dict[str, StockReading]:
 
 @pytest.fixture
 def price_kwargs():
-    return dict(now=NOW, stock_max_age=timedelta(hours=24), reporting_max_age=timedelta(hours=36))
+    return dict(now=NOW, stock_max_age=timedelta(hours=24), reporting_max_age=timedelta(hours=36),
+                min_confidence=0.85)
+
+
+@pytest.fixture(scope="session")
+def rules():
+    from ridgeline.rules import load_rules
+    return load_rules(ROOT / "config" / "approval_rules.yaml")
+
+
+@pytest.fixture(scope="session")
+def approvers(repo):
+    return repo.get_approvers()
